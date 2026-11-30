@@ -1,9 +1,9 @@
 ### v1.0.0 release of BanterBrain Buddy.
 Download: https://github.com/WhiskerWeirdo/BanterBrain-Buddy/releases/tag/0.1.4-beta
 
-**This application requires a valid OpenAI ChatGPT API key to operate _or_ a local Ollama installation.** 
+**This application requires a valid API key (OpenAI ChatGPT, Groq, Google AI Gemini) to operate _or_ a local Ollama installation.** 
 
-Please report all bugs to the discord or here on github. 
+Please report all bugs here on github. 
 
 ### Requisites to run
 This release depends on .NET Runtime Desktop 8. After installation and trying to run BBB you will be asked to download and install this from the Microsoft website if you do not have it installed yet.
@@ -91,9 +91,6 @@ The goal is to provide local PC or streaming entertainment by talking to an AI a
 For the streaming side of things, integration with Twitch to respond to chat commands and stream events is planned.
 
 Example: https://www.youtube.com/watch?v=TawapT1WEEo
-
-## Social
-Come talk or chat at https://discord.banterbrain.tv
 
 ## Build instructions
 [todo]

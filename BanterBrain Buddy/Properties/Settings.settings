@@ -1,4 +1,4 @@
-﻿<?xml version='1.0' encoding='utf-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="BanterBrain_Buddy.Properties" GeneratedClassName="Settings">
   <Profiles />
   <Settings>
@@ -161,10 +161,25 @@
     <Setting Name="TwitchSubscriptionSoundTextBox" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
+    <Setting Name="TwitchChatSoundDelay" Type="System.String" Scope="User">
+      <Value Profile="(Default)">0</Value>
+    </Setting>
+    <Setting Name="TwitchChannelSoundDelay" Type="System.String" Scope="User">
+      <Value Profile="(Default)">0</Value>
+    </Setting>
+    <Setting Name="TwitchCheeringSoundDelay" Type="System.String" Scope="User">
+      <Value Profile="(Default)">0</Value>
+    </Setting>
+    <Setting Name="TwitchSubscriptionSoundDelay" Type="System.String" Scope="User">
+      <Value Profile="(Default)">0</Value>
+    </Setting>
     <Setting Name="TwitchResponseToChatDelayTextBox" Type="System.String" Scope="User">
       <Value Profile="(Default)">1</Value>
     </Setting>
     <Setting Name="TwitchResponseToChatCheckBox" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="TwitchResponseSendImmediatelyCheckBox" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>
     </Setting>
     <Setting Name="TwitchSubscriptionTTSResponseOnlyRadioButton" Type="System.Boolean" Scope="User">
@@ -211,6 +226,12 @@
     </Setting>
     <Setting Name="TwitchLLMLanguageComboBox" Type="System.String" Scope="User">
       <Value Profile="(Default)">English</Value>
+    </Setting>
+    <Setting Name="ElevenLabsModel" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Multilingual V2 (Best Quality)</Value>
+    </Setting>
+    <Setting Name="BadWordFilter" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
     </Setting>
   </Settings>
 </SettingsFile>

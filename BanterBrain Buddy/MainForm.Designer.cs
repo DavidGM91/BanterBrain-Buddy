@@ -1,4 +1,4 @@
-﻿using System.Windows.Forms;
+using System.Windows.Forms;
 
 namespace BanterBrain_Buddy
 {
@@ -50,18 +50,31 @@ namespace BanterBrain_Buddy
             TwitchStatusLabel = new Label();
             BBBTabs = new TabControl();
             StreamingSettingsTab = new TabPage();
+            TwitchMockCheckBox = new CheckBox();
             TwitchLLMLanguageGroupBox = new GroupBox();
             CustomResponseButton = new Button();
             TwitchLLMLanguageComboBox = new ComboBox();
             LLMGroupSettingsGroupBox = new GroupBox();
+            LLMStartNewConvo = new Button();
             LLMResponseSelecter = new ComboBox();
             label7 = new Label();
             TwitchSettingsGroupBox = new GroupBox();
+            groupBox2 = new GroupBox();
+            NotableViewersButton = new Button();
+            groupBox1 = new GroupBox();
+            TwitchBadWordFilterCheckBox = new CheckBox();
+            WordFilterButton = new Button();
             TwitchResponseSettings = new GroupBox();
             TwitchResponseToChatDelayTextBox = new TextBox();
             TwitchPostResponseToChatDelayLabel = new Label();
             TwitchResponseToChatCheckBox = new CheckBox();
+            TwitchResponseSendImmediatelyCheckBox = new CheckBox();
             TwitchSoundsSettings = new GroupBox();
+            TwitchSoundDelayLabel = new Label();
+            TwitchChatSoundDelayTextBox = new TextBox();
+            TwitchChannelSoundDelayTextBox = new TextBox();
+            TwitchCheeringSoundDelayTextBox = new TextBox();
+            TwitchSubscriptionSoundDelayTextBox = new TextBox();
             TwitchChatSoundSelectButton = new Button();
             TwitchSubscriptionSoundTextBox = new ComboBox();
             TwitchCheeringSoundTextBox = new ComboBox();
@@ -117,7 +130,6 @@ namespace BanterBrain_Buddy
             logfileDirectoryToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem1 = new ToolStripSeparator();
             downloadToolStripMenuItem = new ToolStripMenuItem();
-            DiscordToolStripMenuItem = new ToolStripMenuItem();
             GithubToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1 = new MenuStrip();
             seToolStripMenuItem = new ToolStripMenuItem();
@@ -133,6 +145,8 @@ namespace BanterBrain_Buddy
             TwitchLLMLanguageGroupBox.SuspendLayout();
             LLMGroupSettingsGroupBox.SuspendLayout();
             TwitchSettingsGroupBox.SuspendLayout();
+            groupBox2.SuspendLayout();
+            groupBox1.SuspendLayout();
             TwitchResponseSettings.SuspendLayout();
             TwitchSoundsSettings.SuspendLayout();
             TwitchChannelPointsSettings.SuspendLayout();
@@ -272,12 +286,19 @@ namespace BanterBrain_Buddy
             // 
             // StreamingSettingsTab
             // 
+            StreamingSettingsTab.Controls.Add(TwitchMockCheckBox);
             StreamingSettingsTab.Controls.Add(TwitchLLMLanguageGroupBox);
             StreamingSettingsTab.Controls.Add(LLMGroupSettingsGroupBox);
             StreamingSettingsTab.Controls.Add(TwitchSettingsGroupBox);
             resources.ApplyResources(StreamingSettingsTab, "StreamingSettingsTab");
             StreamingSettingsTab.Name = "StreamingSettingsTab";
             StreamingSettingsTab.UseVisualStyleBackColor = true;
+            // 
+            // TwitchMockCheckBox
+            // 
+            resources.ApplyResources(TwitchMockCheckBox, "TwitchMockCheckBox");
+            TwitchMockCheckBox.Name = "TwitchMockCheckBox";
+            TwitchMockCheckBox.UseVisualStyleBackColor = true;
             // 
             // TwitchLLMLanguageGroupBox
             // 
@@ -305,11 +326,20 @@ namespace BanterBrain_Buddy
             // 
             // LLMGroupSettingsGroupBox
             // 
+            LLMGroupSettingsGroupBox.Controls.Add(LLMStartNewConvo);
             LLMGroupSettingsGroupBox.Controls.Add(LLMResponseSelecter);
             LLMGroupSettingsGroupBox.Controls.Add(label7);
             resources.ApplyResources(LLMGroupSettingsGroupBox, "LLMGroupSettingsGroupBox");
             LLMGroupSettingsGroupBox.Name = "LLMGroupSettingsGroupBox";
             LLMGroupSettingsGroupBox.TabStop = false;
+            // 
+            // LLMStartNewConvo
+            // 
+            resources.ApplyResources(LLMStartNewConvo, "LLMStartNewConvo");
+            LLMStartNewConvo.Name = "LLMStartNewConvo";
+            BBBToolTip.SetToolTip(LLMStartNewConvo, resources.GetString("LLMStartNewConvo.ToolTip"));
+            LLMStartNewConvo.UseVisualStyleBackColor = true;
+            LLMStartNewConvo.Click += LLMStartNewConvo_Click;
             // 
             // LLMResponseSelecter
             // 
@@ -326,6 +356,8 @@ namespace BanterBrain_Buddy
             // 
             // TwitchSettingsGroupBox
             // 
+            TwitchSettingsGroupBox.Controls.Add(groupBox2);
+            TwitchSettingsGroupBox.Controls.Add(groupBox1);
             TwitchSettingsGroupBox.Controls.Add(TwitchResponseSettings);
             TwitchSettingsGroupBox.Controls.Add(TwitchSoundsSettings);
             TwitchSettingsGroupBox.Controls.Add(TwitchAutoStart);
@@ -339,10 +371,47 @@ namespace BanterBrain_Buddy
             TwitchSettingsGroupBox.Name = "TwitchSettingsGroupBox";
             TwitchSettingsGroupBox.TabStop = false;
             // 
+            // groupBox2
+            // 
+            groupBox2.Controls.Add(NotableViewersButton);
+            resources.ApplyResources(groupBox2, "groupBox2");
+            groupBox2.Name = "groupBox2";
+            groupBox2.TabStop = false;
+            // 
+            // NotableViewersButton
+            // 
+            resources.ApplyResources(NotableViewersButton, "NotableViewersButton");
+            NotableViewersButton.Name = "NotableViewersButton";
+            NotableViewersButton.UseVisualStyleBackColor = true;
+            NotableViewersButton.Click += NotableViewersButton_Click;
+            // 
+            // groupBox1
+            // 
+            groupBox1.Controls.Add(TwitchBadWordFilterCheckBox);
+            groupBox1.Controls.Add(WordFilterButton);
+            resources.ApplyResources(groupBox1, "groupBox1");
+            groupBox1.Name = "groupBox1";
+            groupBox1.TabStop = false;
+            // 
+            // TwitchBadWordFilterCheckBox
+            // 
+            resources.ApplyResources(TwitchBadWordFilterCheckBox, "TwitchBadWordFilterCheckBox");
+            TwitchBadWordFilterCheckBox.Name = "TwitchBadWordFilterCheckBox";
+            TwitchBadWordFilterCheckBox.UseVisualStyleBackColor = true;
+            TwitchBadWordFilterCheckBox.CheckedChanged += BadWordFilterCheckBox_CheckedChanged;
+            // 
+            // WordFilterButton
+            // 
+            resources.ApplyResources(WordFilterButton, "WordFilterButton");
+            WordFilterButton.Name = "WordFilterButton";
+            WordFilterButton.UseVisualStyleBackColor = true;
+            WordFilterButton.Click += WordFilterButton_Click;
+            // 
             // TwitchResponseSettings
             // 
             TwitchResponseSettings.Controls.Add(TwitchResponseToChatDelayTextBox);
             TwitchResponseSettings.Controls.Add(TwitchPostResponseToChatDelayLabel);
+            TwitchResponseSettings.Controls.Add(TwitchResponseSendImmediatelyCheckBox);
             TwitchResponseSettings.Controls.Add(TwitchResponseToChatCheckBox);
             resources.ApplyResources(TwitchResponseSettings, "TwitchResponseSettings");
             TwitchResponseSettings.Name = "TwitchResponseSettings";
@@ -361,6 +430,14 @@ namespace BanterBrain_Buddy
             resources.ApplyResources(TwitchPostResponseToChatDelayLabel, "TwitchPostResponseToChatDelayLabel");
             TwitchPostResponseToChatDelayLabel.Name = "TwitchPostResponseToChatDelayLabel";
             // 
+            // TwitchResponseSendImmediatelyCheckBox
+            // 
+            resources.ApplyResources(TwitchResponseSendImmediatelyCheckBox, "TwitchResponseSendImmediatelyCheckBox");
+            TwitchResponseSendImmediatelyCheckBox.Name = "TwitchResponseSendImmediatelyCheckBox";
+            BBBToolTip.SetToolTip(TwitchResponseSendImmediatelyCheckBox, resources.GetString("TwitchResponseSendImmediatelyCheckBox.ToolTip"));
+            TwitchResponseSendImmediatelyCheckBox.UseVisualStyleBackColor = true;
+            TwitchResponseSendImmediatelyCheckBox.CheckedChanged += TwitchResponseSendImmediatelyCheckBox_CheckedChanged;
+            // 
             // TwitchResponseToChatCheckBox
             // 
             resources.ApplyResources(TwitchResponseToChatCheckBox, "TwitchResponseToChatCheckBox");
@@ -370,6 +447,11 @@ namespace BanterBrain_Buddy
             // 
             // TwitchSoundsSettings
             // 
+            TwitchSoundsSettings.Controls.Add(TwitchSoundDelayLabel);
+            TwitchSoundsSettings.Controls.Add(TwitchSubscriptionSoundDelayTextBox);
+            TwitchSoundsSettings.Controls.Add(TwitchCheeringSoundDelayTextBox);
+            TwitchSoundsSettings.Controls.Add(TwitchChannelSoundDelayTextBox);
+            TwitchSoundsSettings.Controls.Add(TwitchChatSoundDelayTextBox);
             TwitchSoundsSettings.Controls.Add(TwitchChatSoundSelectButton);
             TwitchSoundsSettings.Controls.Add(TwitchSubscriptionSoundTextBox);
             TwitchSoundsSettings.Controls.Add(TwitchCheeringSoundTextBox);
@@ -382,6 +464,43 @@ namespace BanterBrain_Buddy
             resources.ApplyResources(TwitchSoundsSettings, "TwitchSoundsSettings");
             TwitchSoundsSettings.Name = "TwitchSoundsSettings";
             TwitchSoundsSettings.TabStop = false;
+            // 
+            // TwitchSoundDelayLabel
+            // 
+            resources.ApplyResources(TwitchSoundDelayLabel, "TwitchSoundDelayLabel");
+            TwitchSoundDelayLabel.Name = "TwitchSoundDelayLabel";
+            // 
+            // TwitchSubscriptionSoundDelayTextBox
+            // 
+            resources.ApplyResources(TwitchSubscriptionSoundDelayTextBox, "TwitchSubscriptionSoundDelayTextBox");
+            TwitchSubscriptionSoundDelayTextBox.Name = "TwitchSubscriptionSoundDelayTextBox";
+            BBBToolTip.SetToolTip(TwitchSubscriptionSoundDelayTextBox, resources.GetString("TwitchSubscriptionSoundDelayTextBox.ToolTip"));
+            TwitchSubscriptionSoundDelayTextBox.KeyPress += TwitchSoundDelayTextBox_KeyPress;
+            TwitchSubscriptionSoundDelayTextBox.Validating += TwitchSoundDelayTextBox_Validating;
+            // 
+            // TwitchCheeringSoundDelayTextBox
+            // 
+            resources.ApplyResources(TwitchCheeringSoundDelayTextBox, "TwitchCheeringSoundDelayTextBox");
+            TwitchCheeringSoundDelayTextBox.Name = "TwitchCheeringSoundDelayTextBox";
+            BBBToolTip.SetToolTip(TwitchCheeringSoundDelayTextBox, resources.GetString("TwitchCheeringSoundDelayTextBox.ToolTip"));
+            TwitchCheeringSoundDelayTextBox.KeyPress += TwitchSoundDelayTextBox_KeyPress;
+            TwitchCheeringSoundDelayTextBox.Validating += TwitchSoundDelayTextBox_Validating;
+            // 
+            // TwitchChannelSoundDelayTextBox
+            // 
+            resources.ApplyResources(TwitchChannelSoundDelayTextBox, "TwitchChannelSoundDelayTextBox");
+            TwitchChannelSoundDelayTextBox.Name = "TwitchChannelSoundDelayTextBox";
+            BBBToolTip.SetToolTip(TwitchChannelSoundDelayTextBox, resources.GetString("TwitchChannelSoundDelayTextBox.ToolTip"));
+            TwitchChannelSoundDelayTextBox.KeyPress += TwitchSoundDelayTextBox_KeyPress;
+            TwitchChannelSoundDelayTextBox.Validating += TwitchSoundDelayTextBox_Validating;
+            // 
+            // TwitchChatSoundDelayTextBox
+            // 
+            resources.ApplyResources(TwitchChatSoundDelayTextBox, "TwitchChatSoundDelayTextBox");
+            TwitchChatSoundDelayTextBox.Name = "TwitchChatSoundDelayTextBox";
+            BBBToolTip.SetToolTip(TwitchChatSoundDelayTextBox, resources.GetString("TwitchChatSoundDelayTextBox.ToolTip"));
+            TwitchChatSoundDelayTextBox.KeyPress += TwitchSoundDelayTextBox_KeyPress;
+            TwitchChatSoundDelayTextBox.Validating += TwitchSoundDelayTextBox_Validating;
             // 
             // TwitchChatSoundSelectButton
             // 
@@ -766,7 +885,7 @@ namespace BanterBrain_Buddy
             // 
             // helpToolStripMenuItem
             // 
-            helpToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { logfileDirectoryToolStripMenuItem, toolStripMenuItem1, downloadToolStripMenuItem, DiscordToolStripMenuItem, GithubToolStripMenuItem });
+            helpToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { logfileDirectoryToolStripMenuItem, toolStripMenuItem1, downloadToolStripMenuItem, GithubToolStripMenuItem });
             helpToolStripMenuItem.Name = "helpToolStripMenuItem";
             resources.ApplyResources(helpToolStripMenuItem, "helpToolStripMenuItem");
             // 
@@ -785,13 +904,7 @@ namespace BanterBrain_Buddy
             // 
             downloadToolStripMenuItem.Name = "downloadToolStripMenuItem";
             resources.ApplyResources(downloadToolStripMenuItem, "downloadToolStripMenuItem");
-            downloadToolStripMenuItem.Click += downloadToolStripMenuItem_Click;
-            // 
-            // DiscordToolStripMenuItem
-            // 
-            DiscordToolStripMenuItem.Name = "DiscordToolStripMenuItem";
-            resources.ApplyResources(DiscordToolStripMenuItem, "DiscordToolStripMenuItem");
-            DiscordToolStripMenuItem.Click += DiscordToolStripMenuItem_Click;
+            downloadToolStripMenuItem.Click += DownloadToolStripMenuItem_Click;
             // 
             // GithubToolStripMenuItem
             // 
@@ -836,11 +949,15 @@ namespace BanterBrain_Buddy
             MicrophoneRecordGroupBox.ResumeLayout(false);
             BBBTabs.ResumeLayout(false);
             StreamingSettingsTab.ResumeLayout(false);
+            StreamingSettingsTab.PerformLayout();
             TwitchLLMLanguageGroupBox.ResumeLayout(false);
             LLMGroupSettingsGroupBox.ResumeLayout(false);
             LLMGroupSettingsGroupBox.PerformLayout();
             TwitchSettingsGroupBox.ResumeLayout(false);
             TwitchSettingsGroupBox.PerformLayout();
+            groupBox2.ResumeLayout(false);
+            groupBox1.ResumeLayout(false);
+            groupBox1.PerformLayout();
             TwitchResponseSettings.ResumeLayout(false);
             TwitchResponseSettings.PerformLayout();
             TwitchSoundsSettings.ResumeLayout(false);
@@ -867,7 +984,6 @@ namespace BanterBrain_Buddy
         private ToolStripMenuItem ExitToolStripMenuItem;
         private ToolStripMenuItem helpToolStripMenuItem;
         private ToolStripMenuItem GithubToolStripMenuItem;
-        private ToolStripMenuItem DiscordToolStripMenuItem;
         private MenuStrip menuStrip1;
         private TabPage StreamingSettingsTab;
         private GroupBox TwitchSettingsGroupBox;
@@ -924,10 +1040,16 @@ namespace BanterBrain_Buddy
         private ComboBox TwitchChannelSoundTextBox;
         private ComboBox TwitchSubscriptionSoundTextBox;
         private ComboBox TwitchCheeringSoundTextBox;
+        private Label TwitchSoundDelayLabel;
+        private TextBox TwitchChatSoundDelayTextBox;
+        private TextBox TwitchChannelSoundDelayTextBox;
+        private TextBox TwitchCheeringSoundDelayTextBox;
+        private TextBox TwitchSubscriptionSoundDelayTextBox;
         private GroupBox TwitchResponseSettings;
         private TextBox TwitchResponseToChatDelayTextBox;
         private Label TwitchPostResponseToChatDelayLabel;
         private CheckBox TwitchResponseToChatCheckBox;
+        private CheckBox TwitchResponseSendImmediatelyCheckBox;
         private RadioButton TwitchSubscriptionTTSResponseOnlyRadioButton;
         private RadioButton TwitchSubscriptionTTSEverythingRadioButton;
         private RadioButton TwitchChannelPointTTSResponseOnlyRadioButton;
@@ -950,6 +1072,13 @@ namespace BanterBrain_Buddy
         private GroupBox TwitchLLMLanguageGroupBox;
         private ComboBox TwitchLLMLanguageComboBox;
         private Button CustomResponseButton;
+        private GroupBox groupBox1;
+        private CheckBox TwitchBadWordFilterCheckBox;
+        private Button WordFilterButton;
+        private Button LLMStartNewConvo;
+        private GroupBox groupBox2;
+        private Button NotableViewersButton;
+        private CheckBox TwitchMockCheckBox;
     }
 }
 
