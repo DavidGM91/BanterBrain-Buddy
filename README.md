@@ -1,15 +1,15 @@
 <div align="center">
 
-# ?? BanterBrain Buddy
+#   BanterBrain Buddy
 
-**A Windows Speech-to-Text ? LLM ? Text-to-Speech AI companion for Twitch streamers and local voice chat.**
+**A Windows Speech-to-Text LLM Text-to-Speech AI companion for Twitch streamers and local voice chat.**
 
 [![Latest Release](https://img.shields.io/badge/release-v1.0.14-9146FF?style=for-the-badge)](https://github.com/DavidGM91/BanterBrain-Buddy/releases/latest)
 [![.NET 8](https://img.shields.io/badge/.NET_Desktop-8.0-512BD4?style=for-the-badge&logo=dotnet)](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
 [![Platform](https://img.shields.io/badge/platform-Windows-0078D6?style=for-the-badge&logo=windows)](https://github.com/DavidGM91/BanterBrain-Buddy)
 [![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue?style=for-the-badge)](./LICENSE.txt)
 
-[Download Latest Release](https://github.com/DavidGM91/BanterBrain-Buddy/releases/latest) • [Report a Bug](https://github.com/DavidGM91/BanterBrain-Buddy/issues) • [Discord](https://discord.gg/2EEhKpEMMT) • [Original Wiki](https://github.com/WhiskerWeirdo/BanterBrain-Buddy/wiki)
+[Download Latest Release](https://github.com/DavidGM91/BanterBrain-Buddy/releases/latest) â€¢ [Report a Bug](https://github.com/DavidGM91/BanterBrain-Buddy/issues) â€¢ [Discord](https://discord.gg/2EEhKpEMMT) â€¢ [Original Wiki](https://github.com/WhiskerWeirdo/BanterBrain-Buddy/wiki)
 
 <br />
 
@@ -22,18 +22,18 @@
 
 ---
 
-## ? Features
+## Features
 
 - **Voice-to-AI Companion:** Talk to your AI via Push-to-Talk hotkey or toggle button, and hear spoken responses routed to your chosen audio device.
 - **Twitch EventSub Integration:** Automatically react to **Chat Commands**, **Channel Point Redemptions**, **Cheers / Bits**, **Subscriptions**, **Resubs**, and **Gifted Subs** (with optional separate Broadcaster and Bot accounts).
-- **Custom Personas:** Create multiple personas with their own AI system prompt, TTS provider, voice, pitch, rate, and volume—and assign different personas per Twitch event or streamer mic.
+- **Custom Personas:** Create multiple personas with their own AI system prompt, TTS provider, voice, pitch, rate, and volumeâ€”and assign different personas per Twitch event or streamer mic.
 - **Alert Sound & External Alert Delays:** Play custom `.wav` alert sounds before the bot speaks, with per-event delay timers (in seconds) so BanterBrain Buddy waits for your OBS / stream alerts to finish first.
 - **Accessibility & Chat Replies:** Post AI responses back to Twitch chat immediately as TTS starts (for deaf and hard-of-hearing viewers) or after a configurable delay.
 - **Moderation & Personalization:** Built-in bad word filter, per-viewer flavour prompts (**Notable Viewers**), customizable English/German/Spanish/custom message templates, and an optional **OBS Browser Source**.
 
 ---
 
-## ?? Supported Providers
+##   Supported Providers
 
 | Speech-to-Text (STT) | AI / LLM Chat | Text-to-Speech (TTS) |
 | :--- | :--- | :--- |
@@ -46,7 +46,7 @@
 
 ---
 
-## ?? Installation & Requirements
+##   Installation & Requirements
 
 1. Install **[.NET Desktop Runtime 8](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-desktop-8.0.4-windows-x64-installer)** (x64). If missing, Windows will also prompt you to download it on first launch.
 2. Download and run `BanterBrainInstaller-1.0.14.msi` (or `setup.exe`) from the **[Latest Release](https://github.com/DavidGM91/BanterBrain-Buddy/releases/latest)**.
@@ -57,7 +57,7 @@
 
 ---
 
-## ?? Known Issues
+##   Known Issues
 
 - Plugging or unplugging audio devices while BanterBrain Buddy is running can disrupt audio input/output and throw errors.
 - No ability to check for Twitch followers.
@@ -65,7 +65,7 @@
 
 ---
 
-## ?? Release Notes
+##   Release Notes
 
 ### Release v1.0.14
 **New:**
@@ -74,7 +74,7 @@
 **Improved:**
 - Enhanced Twitch OAuth local callback webserver with detailed error diagnostics, styled status pages, and troubleshooting guidance (including redirect URI mismatch, invalid Client ID, port conflicts, and the HTTPS-on-creation workaround).
 - Improved Twitch authorization failure reporting in Settings and clarified OAuth Redirect URL setup instructions.
-- Pointed startup update checks and Help ? Download links to `DavidGM91/BanterBrain-Buddy`.
+- Pointed startup update checks and Help Download links to `DavidGM91/BanterBrain-Buddy`.
 
 **Fixed:**
 - Fixed the **Immediately** checkbox and delay controls under **Post response to chat** remaining greyed out after startup or closing Settings when enabled.
@@ -107,7 +107,7 @@
 - Settings form: no more crashes on empty voice lists, hand-edited personas with missing fields, or a not-yet-existing config folder; hotkey, word filter, and custom language forms close safely.
 
 <details>
-<summary>Older Releases (v1.0.8 – v0.1.0 Beta)</summary>
+<summary>Older Releases (v1.0.8 â€“ v0.1.0 Beta)</summary>
 
 ### RELEASE V1.0.8 RELEASE
 New:
@@ -268,7 +268,7 @@ Improvement:
 
 ---
 
-## ??? Building from Source
+##  Building from Source
 
 - **IDE:** Visual Studio 2022 (with `.NET 8.0` desktop workload and *Microsoft Visual Studio Installer Projects* extension if building `SetupInstaller.vdproj`).
 - **CLI (App only):**
@@ -278,7 +278,7 @@ Improvement:
 
 ---
 
-## ?? Community & Resources
+##   Community & Resources
 
 - **Bug Reports & Issues:** [GitHub Issues](https://github.com/DavidGM91/BanterBrain-Buddy/issues)
 - **Community Discord:** [discord.gg/2EEhKpEMMT](https://discord.gg/2EEhKpEMMT) / [discord.banterbrain.tv](https://discord.banterbrain.tv)
@@ -287,6 +287,6 @@ Improvement:
 
 ---
 
-## ?? License
+##   License
 
-This project is licensed under the **GNU General Public License v3.0** — see [LICENSE.txt](./LICENSE.txt) for details.
+This project is licensed under the **GNU General Public License v3.0** â€” see [LICENSE.txt](./LICENSE.txt) for details.
