@@ -64,6 +64,7 @@ namespace BanterBrain_Buddy
         //Display name of the account that was just authorized via the implicit flow, so the UI can
         //auto-fill the matching "Account Name" field alongside the access token.
         public string TwitchAuthorizedUserName { get; private set; }
+        public string TwitchAuthLastError { get; private set; }
         private bool TwitchAuthRequestResult { get; set; }
 
         private static string TwitchAuthRedirect { get; set; }
@@ -698,6 +699,7 @@ namespace BanterBrain_Buddy
         [System.Runtime.Versioning.SupportedOSPlatform("windows10.0.10240")]
         private async Task ReqTwitchAuthToken(List<string> scopes)
         {
+            TwitchAuthLastError = null;
             //Guard against a missing or still-templated Client ID. Launching the browser with an invalid
             //client_id throws a Win32Exception on the background thread below, which would crash the whole
             //program, so bail out gracefully with a clear message instead.
@@ -764,6 +766,7 @@ namespace BanterBrain_Buddy
             }
             else
             {
+                TwitchAuthLastError = server.LastError;
                 server.Stop();
                 TwitchAuthRequestResult = false;
             }

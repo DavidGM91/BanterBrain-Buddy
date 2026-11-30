@@ -1021,6 +1021,147 @@
   <data name="&gt;&gt;TwitchResponseSettings.ZOrder" xml:space="preserve">
     <value>2</value>
   </data>
+  <data name="TwitchSoundDelayLabel.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="TwitchSoundDelayLabel.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="TwitchSoundDelayLabel.Location" type="System.Drawing.Point, System.Drawing">
+    <value>340, 18</value>
+  </data>
+  <data name="TwitchSoundDelayLabel.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 0, 4, 0</value>
+  </data>
+  <data name="TwitchSoundDelayLabel.Size" type="System.Drawing.Size, System.Drawing">
+    <value>55, 15</value>
+  </data>
+  <data name="TwitchSoundDelayLabel.TabIndex" type="System.Int32, mscorlib">
+    <value>12</value>
+  </data>
+  <data name="TwitchSoundDelayLabel.Text" xml:space="preserve">
+    <value>Delay (s)</value>
+  </data>
+  <data name="&gt;&gt;TwitchSoundDelayLabel.Name" xml:space="preserve">
+    <value>TwitchSoundDelayLabel</value>
+  </data>
+  <data name="&gt;&gt;TwitchSoundDelayLabel.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;TwitchSoundDelayLabel.Parent" xml:space="preserve">
+    <value>TwitchSoundsSettings</value>
+  </data>
+  <data name="&gt;&gt;TwitchSoundDelayLabel.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="TwitchSubscriptionSoundDelayTextBox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>340, 122</value>
+  </data>
+  <data name="TwitchSubscriptionSoundDelayTextBox.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 3, 4, 3</value>
+  </data>
+  <data name="TwitchSubscriptionSoundDelayTextBox.Size" type="System.Drawing.Size, System.Drawing">
+    <value>55, 23</value>
+  </data>
+  <data name="TwitchSubscriptionSoundDelayTextBox.TabIndex" type="System.Int32, mscorlib">
+    <value>16</value>
+  </data>
+  <data name="TwitchSubscriptionSoundDelayTextBox.ToolTip" xml:space="preserve">
+    <value>Seconds delay before playing the subscription alert sound (e.g. to accommodate external stream alerts)</value>
+  </data>
+  <data name="&gt;&gt;TwitchSubscriptionSoundDelayTextBox.Name" xml:space="preserve">
+    <value>TwitchSubscriptionSoundDelayTextBox</value>
+  </data>
+  <data name="&gt;&gt;TwitchSubscriptionSoundDelayTextBox.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;TwitchSubscriptionSoundDelayTextBox.Parent" xml:space="preserve">
+    <value>TwitchSoundsSettings</value>
+  </data>
+  <data name="&gt;&gt;TwitchSubscriptionSoundDelayTextBox.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="TwitchCheeringSoundDelayTextBox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>340, 93</value>
+  </data>
+  <data name="TwitchCheeringSoundDelayTextBox.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 3, 4, 3</value>
+  </data>
+  <data name="TwitchCheeringSoundDelayTextBox.Size" type="System.Drawing.Size, System.Drawing">
+    <value>55, 23</value>
+  </data>
+  <data name="TwitchCheeringSoundDelayTextBox.TabIndex" type="System.Int32, mscorlib">
+    <value>15</value>
+  </data>
+  <data name="TwitchCheeringSoundDelayTextBox.ToolTip" xml:space="preserve">
+    <value>Seconds delay before playing the cheering alert sound (e.g. to accommodate external stream alerts)</value>
+  </data>
+  <data name="&gt;&gt;TwitchCheeringSoundDelayTextBox.Name" xml:space="preserve">
+    <value>TwitchCheeringSoundDelayTextBox</value>
+  </data>
+  <data name="&gt;&gt;TwitchCheeringSoundDelayTextBox.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;TwitchCheeringSoundDelayTextBox.Parent" xml:space="preserve">
+    <value>TwitchSoundsSettings</value>
+  </data>
+  <data name="&gt;&gt;TwitchCheeringSoundDelayTextBox.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="TwitchChannelSoundDelayTextBox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>340, 67</value>
+  </data>
+  <data name="TwitchChannelSoundDelayTextBox.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 3, 4, 3</value>
+  </data>
+  <data name="TwitchChannelSoundDelayTextBox.Size" type="System.Drawing.Size, System.Drawing">
+    <value>55, 23</value>
+  </data>
+  <data name="TwitchChannelSoundDelayTextBox.TabIndex" type="System.Int32, mscorlib">
+    <value>14</value>
+  </data>
+  <data name="TwitchChannelSoundDelayTextBox.ToolTip" xml:space="preserve">
+    <value>Seconds delay before playing the channel point alert sound (e.g. to accommodate external stream alerts)</value>
+  </data>
+  <data name="&gt;&gt;TwitchChannelSoundDelayTextBox.Name" xml:space="preserve">
+    <value>TwitchChannelSoundDelayTextBox</value>
+  </data>
+  <data name="&gt;&gt;TwitchChannelSoundDelayTextBox.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;TwitchChannelSoundDelayTextBox.Parent" xml:space="preserve">
+    <value>TwitchSoundsSettings</value>
+  </data>
+  <data name="&gt;&gt;TwitchChannelSoundDelayTextBox.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="TwitchChatSoundDelayTextBox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>340, 42</value>
+  </data>
+  <data name="TwitchChatSoundDelayTextBox.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 3, 4, 3</value>
+  </data>
+  <data name="TwitchChatSoundDelayTextBox.Size" type="System.Drawing.Size, System.Drawing">
+    <value>55, 23</value>
+  </data>
+  <data name="TwitchChatSoundDelayTextBox.TabIndex" type="System.Int32, mscorlib">
+    <value>13</value>
+  </data>
+  <data name="TwitchChatSoundDelayTextBox.ToolTip" xml:space="preserve">
+    <value>Seconds delay before playing the chat alert sound (e.g. to accommodate external stream alerts)</value>
+  </data>
+  <data name="&gt;&gt;TwitchChatSoundDelayTextBox.Name" xml:space="preserve">
+    <value>TwitchChatSoundDelayTextBox</value>
+  </data>
+  <data name="&gt;&gt;TwitchChatSoundDelayTextBox.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;TwitchChatSoundDelayTextBox.Parent" xml:space="preserve">
+    <value>TwitchSoundsSettings</value>
+  </data>
+  <data name="&gt;&gt;TwitchChatSoundDelayTextBox.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
   <data name="TwitchChatSoundSelectButton.Location" type="System.Drawing.Point, System.Drawing">
     <value>300, 13</value>
   </data>
@@ -1241,7 +1382,7 @@
     <value>307, 275</value>
   </data>
   <data name="TwitchSoundsSettings.Size" type="System.Drawing.Size, System.Drawing">
-    <value>335, 151</value>
+    <value>415, 151</value>
   </data>
   <data name="TwitchSoundsSettings.TabIndex" type="System.Int32, mscorlib">
     <value>27</value>
@@ -2512,12 +2653,6 @@
   <data name="downloadToolStripMenuItem.Text" xml:space="preserve">
     <value>Download</value>
   </data>
-  <data name="DiscordToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>161, 22</value>
-  </data>
-  <data name="DiscordToolStripMenuItem.Text" xml:space="preserve">
-    <value>Discord</value>
-  </data>
   <data name="GithubToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>161, 22</value>
   </data>
@@ -3714,7 +3849,7 @@
     <value>4, 3, 4, 3</value>
   </data>
   <data name="$this.Text" xml:space="preserve">
-    <value>BanterBrain Buddy 1.0.13</value>
+    <value>BanterBrain Buddy 1.0.14</value>
   </data>
   <data name="&gt;&gt;fileToolStripMenuItem.Name" xml:space="preserve">
     <value>fileToolStripMenuItem</value>
@@ -3750,12 +3885,6 @@
     <value>downloadToolStripMenuItem</value>
   </data>
   <data name="&gt;&gt;downloadToolStripMenuItem.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;DiscordToolStripMenuItem.Name" xml:space="preserve">
-    <value>DiscordToolStripMenuItem</value>
-  </data>
-  <data name="&gt;&gt;DiscordToolStripMenuItem.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;GithubToolStripMenuItem.Name" xml:space="preserve">

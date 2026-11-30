@@ -70,6 +70,11 @@ namespace BanterBrain_Buddy
             TwitchResponseToChatCheckBox = new CheckBox();
             TwitchResponseSendImmediatelyCheckBox = new CheckBox();
             TwitchSoundsSettings = new GroupBox();
+            TwitchSoundDelayLabel = new Label();
+            TwitchChatSoundDelayTextBox = new TextBox();
+            TwitchChannelSoundDelayTextBox = new TextBox();
+            TwitchCheeringSoundDelayTextBox = new TextBox();
+            TwitchSubscriptionSoundDelayTextBox = new TextBox();
             TwitchChatSoundSelectButton = new Button();
             TwitchSubscriptionSoundTextBox = new ComboBox();
             TwitchCheeringSoundTextBox = new ComboBox();
@@ -125,7 +130,6 @@ namespace BanterBrain_Buddy
             logfileDirectoryToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem1 = new ToolStripSeparator();
             downloadToolStripMenuItem = new ToolStripMenuItem();
-            DiscordToolStripMenuItem = new ToolStripMenuItem();
             GithubToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1 = new MenuStrip();
             seToolStripMenuItem = new ToolStripMenuItem();
@@ -443,6 +447,11 @@ namespace BanterBrain_Buddy
             // 
             // TwitchSoundsSettings
             // 
+            TwitchSoundsSettings.Controls.Add(TwitchSoundDelayLabel);
+            TwitchSoundsSettings.Controls.Add(TwitchSubscriptionSoundDelayTextBox);
+            TwitchSoundsSettings.Controls.Add(TwitchCheeringSoundDelayTextBox);
+            TwitchSoundsSettings.Controls.Add(TwitchChannelSoundDelayTextBox);
+            TwitchSoundsSettings.Controls.Add(TwitchChatSoundDelayTextBox);
             TwitchSoundsSettings.Controls.Add(TwitchChatSoundSelectButton);
             TwitchSoundsSettings.Controls.Add(TwitchSubscriptionSoundTextBox);
             TwitchSoundsSettings.Controls.Add(TwitchCheeringSoundTextBox);
@@ -455,6 +464,43 @@ namespace BanterBrain_Buddy
             resources.ApplyResources(TwitchSoundsSettings, "TwitchSoundsSettings");
             TwitchSoundsSettings.Name = "TwitchSoundsSettings";
             TwitchSoundsSettings.TabStop = false;
+            // 
+            // TwitchSoundDelayLabel
+            // 
+            resources.ApplyResources(TwitchSoundDelayLabel, "TwitchSoundDelayLabel");
+            TwitchSoundDelayLabel.Name = "TwitchSoundDelayLabel";
+            // 
+            // TwitchSubscriptionSoundDelayTextBox
+            // 
+            resources.ApplyResources(TwitchSubscriptionSoundDelayTextBox, "TwitchSubscriptionSoundDelayTextBox");
+            TwitchSubscriptionSoundDelayTextBox.Name = "TwitchSubscriptionSoundDelayTextBox";
+            BBBToolTip.SetToolTip(TwitchSubscriptionSoundDelayTextBox, resources.GetString("TwitchSubscriptionSoundDelayTextBox.ToolTip"));
+            TwitchSubscriptionSoundDelayTextBox.KeyPress += TwitchSoundDelayTextBox_KeyPress;
+            TwitchSubscriptionSoundDelayTextBox.Validating += TwitchSoundDelayTextBox_Validating;
+            // 
+            // TwitchCheeringSoundDelayTextBox
+            // 
+            resources.ApplyResources(TwitchCheeringSoundDelayTextBox, "TwitchCheeringSoundDelayTextBox");
+            TwitchCheeringSoundDelayTextBox.Name = "TwitchCheeringSoundDelayTextBox";
+            BBBToolTip.SetToolTip(TwitchCheeringSoundDelayTextBox, resources.GetString("TwitchCheeringSoundDelayTextBox.ToolTip"));
+            TwitchCheeringSoundDelayTextBox.KeyPress += TwitchSoundDelayTextBox_KeyPress;
+            TwitchCheeringSoundDelayTextBox.Validating += TwitchSoundDelayTextBox_Validating;
+            // 
+            // TwitchChannelSoundDelayTextBox
+            // 
+            resources.ApplyResources(TwitchChannelSoundDelayTextBox, "TwitchChannelSoundDelayTextBox");
+            TwitchChannelSoundDelayTextBox.Name = "TwitchChannelSoundDelayTextBox";
+            BBBToolTip.SetToolTip(TwitchChannelSoundDelayTextBox, resources.GetString("TwitchChannelSoundDelayTextBox.ToolTip"));
+            TwitchChannelSoundDelayTextBox.KeyPress += TwitchSoundDelayTextBox_KeyPress;
+            TwitchChannelSoundDelayTextBox.Validating += TwitchSoundDelayTextBox_Validating;
+            // 
+            // TwitchChatSoundDelayTextBox
+            // 
+            resources.ApplyResources(TwitchChatSoundDelayTextBox, "TwitchChatSoundDelayTextBox");
+            TwitchChatSoundDelayTextBox.Name = "TwitchChatSoundDelayTextBox";
+            BBBToolTip.SetToolTip(TwitchChatSoundDelayTextBox, resources.GetString("TwitchChatSoundDelayTextBox.ToolTip"));
+            TwitchChatSoundDelayTextBox.KeyPress += TwitchSoundDelayTextBox_KeyPress;
+            TwitchChatSoundDelayTextBox.Validating += TwitchSoundDelayTextBox_Validating;
             // 
             // TwitchChatSoundSelectButton
             // 
@@ -839,7 +885,7 @@ namespace BanterBrain_Buddy
             // 
             // helpToolStripMenuItem
             // 
-            helpToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { logfileDirectoryToolStripMenuItem, toolStripMenuItem1, downloadToolStripMenuItem, DiscordToolStripMenuItem, GithubToolStripMenuItem });
+            helpToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { logfileDirectoryToolStripMenuItem, toolStripMenuItem1, downloadToolStripMenuItem, GithubToolStripMenuItem });
             helpToolStripMenuItem.Name = "helpToolStripMenuItem";
             resources.ApplyResources(helpToolStripMenuItem, "helpToolStripMenuItem");
             // 
@@ -859,12 +905,6 @@ namespace BanterBrain_Buddy
             downloadToolStripMenuItem.Name = "downloadToolStripMenuItem";
             resources.ApplyResources(downloadToolStripMenuItem, "downloadToolStripMenuItem");
             downloadToolStripMenuItem.Click += DownloadToolStripMenuItem_Click;
-            // 
-            // DiscordToolStripMenuItem
-            // 
-            DiscordToolStripMenuItem.Name = "DiscordToolStripMenuItem";
-            resources.ApplyResources(DiscordToolStripMenuItem, "DiscordToolStripMenuItem");
-            DiscordToolStripMenuItem.Click += DiscordToolStripMenuItem_Click;
             // 
             // GithubToolStripMenuItem
             // 
@@ -944,7 +984,6 @@ namespace BanterBrain_Buddy
         private ToolStripMenuItem ExitToolStripMenuItem;
         private ToolStripMenuItem helpToolStripMenuItem;
         private ToolStripMenuItem GithubToolStripMenuItem;
-        private ToolStripMenuItem DiscordToolStripMenuItem;
         private MenuStrip menuStrip1;
         private TabPage StreamingSettingsTab;
         private GroupBox TwitchSettingsGroupBox;
@@ -1001,6 +1040,11 @@ namespace BanterBrain_Buddy
         private ComboBox TwitchChannelSoundTextBox;
         private ComboBox TwitchSubscriptionSoundTextBox;
         private ComboBox TwitchCheeringSoundTextBox;
+        private Label TwitchSoundDelayLabel;
+        private TextBox TwitchChatSoundDelayTextBox;
+        private TextBox TwitchChannelSoundDelayTextBox;
+        private TextBox TwitchCheeringSoundDelayTextBox;
+        private TextBox TwitchSubscriptionSoundDelayTextBox;
         private GroupBox TwitchResponseSettings;
         private TextBox TwitchResponseToChatDelayTextBox;
         private Label TwitchPostResponseToChatDelayLabel;

@@ -161,6 +161,18 @@
     <Setting Name="TwitchSubscriptionSoundTextBox" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
+    <Setting Name="TwitchChatSoundDelay" Type="System.String" Scope="User">
+      <Value Profile="(Default)">0</Value>
+    </Setting>
+    <Setting Name="TwitchChannelSoundDelay" Type="System.String" Scope="User">
+      <Value Profile="(Default)">0</Value>
+    </Setting>
+    <Setting Name="TwitchCheeringSoundDelay" Type="System.String" Scope="User">
+      <Value Profile="(Default)">0</Value>
+    </Setting>
+    <Setting Name="TwitchSubscriptionSoundDelay" Type="System.String" Scope="User">
+      <Value Profile="(Default)">0</Value>
+    </Setting>
     <Setting Name="TwitchResponseToChatDelayTextBox" Type="System.String" Scope="User">
       <Value Profile="(Default)">1</Value>
     </Setting>

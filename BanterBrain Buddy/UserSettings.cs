@@ -122,6 +122,10 @@ namespace BanterBrain_Buddy
         public string TwitchCheeringSound { get; set; }
         public bool TwitchSubscriptionSoundCheckBox { get; set; }
         public string TwitchSubscriptionSoundTextBox { get; set; }
+        public string TwitchChatSoundDelay { get; set; }
+        public string TwitchChannelSoundDelay { get; set; }
+        public string TwitchCheeringSoundDelay { get; set; }
+        public string TwitchSubscriptionSoundDelay { get; set; }
         public string TwitchResponseToChatDelayTextBox { get; set; }
         public bool TwitchResponseToChatCheckBox { get; set; }
         public bool TwitchResponseSendImmediatelyCheckBox { get; set; }
@@ -247,6 +251,10 @@ namespace BanterBrain_Buddy
                 settings.TwitchMinBits = 100;
                 settings.TwitchResponseToChatDelayTextBox = "1";
                 settings.TwitchResponseSendImmediatelyCheckBox = false;
+                settings.TwitchChatSoundDelay = "0";
+                settings.TwitchChannelSoundDelay = "0";
+                settings.TwitchCheeringSoundDelay = "0";
+                settings.TwitchSubscriptionSoundDelay = "0";
                 settings.TwitchSubscriptionTTSResponseOnlyRadioButton = true;
                 settings.TwitchCheeringTTSResponseOnlyRadioButton = true;
                 settings.TwitchChannelPointTTSResponseOnlyRadioButton = true;

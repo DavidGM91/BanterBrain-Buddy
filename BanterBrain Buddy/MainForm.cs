@@ -35,7 +35,7 @@ namespace BanterBrain_Buddy
 {
     public partial class BBB : Form
     {
-        private readonly static string Version = "1.0.13";
+        private readonly static string Version = "1.0.14";
 
         //set logger
         private static log4net.ILog _bBBlog;
@@ -181,7 +181,7 @@ namespace BanterBrain_Buddy
                 client.Timeout = TimeSpan.FromSeconds(5);
                 try
                 {
-                    string url = GitHubApiUrl.Replace("{owner}", "WhiskerWeirdo").Replace("{repo}", "BanterBrain-Buddy");
+                    string url = GitHubApiUrl.Replace("{owner}", "DavidGM91").Replace("{repo}", "BanterBrain-Buddy");
                     var response = await client.GetStringAsync(url);
                     var tmpLatestVersion = JObject.Parse(response)["tag_name"].ToString();
 
@@ -2079,57 +2079,37 @@ namespace BanterBrain_Buddy
                 TwitchChatTTSEverythingRadioButton.Checked = true;
             }
 
-            TwitchChatSoundCheckBox.Checked = UserSettingsManager.Settings.TwitchChatSoundCheckBox;
-            if (TwitchChatSoundCheckBox.Checked)
-            {
-                TwitchChatSoundTextBox.Enabled = true;
-            }
-            else
-            {
-                TwitchChatSoundTextBox.Enabled = false;
-            }
-            TwitchChatSoundTextBox.Items.Clear();
-            AddFilesToDropdown(TwitchChatSoundTextBox);
-            TwitchChatSoundTextBox.SelectedIndex = TwitchChatSoundTextBox.FindStringExact(UserSettingsManager.Settings.TwitchChatSound);
+            LoadSoundSetting(
+                TwitchChatSoundCheckBox,
+                TwitchChatSoundTextBox,
+                TwitchChatSoundDelayTextBox,
+                UserSettingsManager.Settings.TwitchChatSoundCheckBox,
+                UserSettingsManager.Settings.TwitchChatSound,
+                UserSettingsManager.Settings.TwitchChatSoundDelay);
 
-            TwitchChannelSoundCheckBox.Checked = UserSettingsManager.Settings.TwitchChannelSoundCheckBox;
-            if (TwitchChannelSoundCheckBox.Checked)
-            {
-                TwitchChannelSoundTextBox.Enabled = true;
-            }
-            else
-            {
-                TwitchChannelSoundTextBox.Enabled = false;
-            }
-            TwitchChannelSoundTextBox.Items.Clear();
-            AddFilesToDropdown(TwitchChannelSoundTextBox);
-            TwitchChannelSoundTextBox.SelectedIndex = TwitchChannelSoundTextBox.FindStringExact(UserSettingsManager.Settings.TwitchChannelSound);
+            LoadSoundSetting(
+                TwitchChannelSoundCheckBox,
+                TwitchChannelSoundTextBox,
+                TwitchChannelSoundDelayTextBox,
+                UserSettingsManager.Settings.TwitchChannelSoundCheckBox,
+                UserSettingsManager.Settings.TwitchChannelSound,
+                UserSettingsManager.Settings.TwitchChannelSoundDelay);
 
-            TwitchCheeringSoundCheckBox.Checked = UserSettingsManager.Settings.TwitchCheeringSoundCheckBox;
-            if (TwitchCheeringSoundCheckBox.Checked)
-            {
-                TwitchCheeringSoundTextBox.Enabled = true;
-            }
-            else
-            {
-                TwitchCheeringSoundTextBox.Enabled = false;
-            }
-            TwitchCheeringSoundTextBox.Items.Clear();
-            AddFilesToDropdown(TwitchCheeringSoundTextBox);
-            TwitchCheeringSoundTextBox.SelectedIndex = TwitchCheeringSoundTextBox.FindStringExact(UserSettingsManager.Settings.TwitchCheeringSound);
+            LoadSoundSetting(
+                TwitchCheeringSoundCheckBox,
+                TwitchCheeringSoundTextBox,
+                TwitchCheeringSoundDelayTextBox,
+                UserSettingsManager.Settings.TwitchCheeringSoundCheckBox,
+                UserSettingsManager.Settings.TwitchCheeringSound,
+                UserSettingsManager.Settings.TwitchCheeringSoundDelay);
 
-            TwitchSubscriptionSoundCheckBox.Checked = UserSettingsManager.Settings.TwitchSubscriptionSoundCheckBox;
-            if (TwitchSubscriptionSoundCheckBox.Checked)
-            {
-                TwitchSubscriptionSoundTextBox.Enabled = true;
-            }
-            else
-            {
-                TwitchSubscriptionSoundTextBox.Enabled = false;
-            }
-            TwitchSubscriptionSoundTextBox.Items.Clear();
-            AddFilesToDropdown(TwitchSubscriptionSoundTextBox);
-            TwitchSubscriptionSoundTextBox.SelectedIndex = TwitchSubscriptionSoundTextBox.FindStringExact(UserSettingsManager.Settings.TwitchSubscriptionSoundTextBox);
+            LoadSoundSetting(
+                TwitchSubscriptionSoundCheckBox,
+                TwitchSubscriptionSoundTextBox,
+                TwitchSubscriptionSoundDelayTextBox,
+                UserSettingsManager.Settings.TwitchSubscriptionSoundCheckBox,
+                UserSettingsManager.Settings.TwitchSubscriptionSoundTextBox,
+                UserSettingsManager.Settings.TwitchSubscriptionSoundDelay);
 
             TwitchBadWordFilterCheckBox.Checked = UserSettingsManager.Settings.BadWordFilter;
 
@@ -2329,12 +2309,16 @@ namespace BanterBrain_Buddy
             UserSettingsManager.Settings.SelectedLLM = LLMResponseSelecter.Text;
             UserSettingsManager.Settings.TwitchChatSoundCheckBox = TwitchChatSoundCheckBox.Checked;
             UserSettingsManager.Settings.TwitchChatSound = TwitchChatSoundTextBox.Text;
+            UserSettingsManager.Settings.TwitchChatSoundDelay = NormalizeSoundDelayText(TwitchChatSoundDelayTextBox.Text);
             UserSettingsManager.Settings.TwitchChannelSoundCheckBox = TwitchChannelSoundCheckBox.Checked;
             UserSettingsManager.Settings.TwitchChannelSound = TwitchChannelSoundTextBox.Text;
+            UserSettingsManager.Settings.TwitchChannelSoundDelay = NormalizeSoundDelayText(TwitchChannelSoundDelayTextBox.Text);
             UserSettingsManager.Settings.TwitchCheeringSound = TwitchCheeringSoundTextBox.Text;
             UserSettingsManager.Settings.TwitchCheeringSoundCheckBox = TwitchCheeringSoundCheckBox.Checked;
+            UserSettingsManager.Settings.TwitchCheeringSoundDelay = NormalizeSoundDelayText(TwitchCheeringSoundDelayTextBox.Text);
             UserSettingsManager.Settings.TwitchSubscriptionSoundTextBox = TwitchSubscriptionSoundTextBox.Text;
             UserSettingsManager.Settings.TwitchSubscriptionSoundCheckBox = TwitchSubscriptionSoundCheckBox.Checked;
+            UserSettingsManager.Settings.TwitchSubscriptionSoundDelay = NormalizeSoundDelayText(TwitchSubscriptionSoundDelayTextBox.Text);
             UserSettingsManager.Settings.TwitchResponseToChatCheckBox = TwitchResponseToChatCheckBox.Checked;
             UserSettingsManager.Settings.TwitchResponseSendImmediatelyCheckBox = TwitchResponseSendImmediatelyCheckBox.Checked;
             UserSettingsManager.Settings.TwitchResponseToChatDelayTextBox = TwitchResponseToChatDelayTextBox.Text;
@@ -2481,15 +2465,6 @@ namespace BanterBrain_Buddy
         {
             //spawn browser for github link
             var t = new Thread(() => Process.Start(new ProcessStartInfo("https://github.com/WhiskerWeirdo/BanterBrain-Buddy/wiki") { UseShellExecute = true }));
-            t.Start();
-            Thread.Sleep(100);
-        }
-
-        [SupportedOSPlatform("windows10.0.10240")]
-        private void DiscordToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            //spawn browser for discord link
-            var t = new Thread(() => Process.Start(new ProcessStartInfo("https://discord.banterbrain.tv") { UseShellExecute = true }));
             t.Start();
             Thread.Sleep(100);
         }
@@ -2702,14 +2677,7 @@ namespace BanterBrain_Buddy
 
                 //ok we waited, lets say the response, but we need a small delay to not sound unnatural      
 
-                if (TwitchCheeringSoundCheckBox.Checked)
-                {
-                    if (TwitchCheeringSoundTextBox.Text.Length > 1)
-                    {
-                        _bBBlog.Info("Playing alert sound for cheer message");
-                        await PlayWaveFile(TwitchCheeringSoundTextBox.Text);
-                    }
-                }
+                await PlayEventAlertSoundAsync(TwitchCheeringSoundCheckBox, TwitchCheeringSoundTextBox, TwitchCheeringSoundDelayTextBox, "cheer message");
 
                 if (TwitchCheeringTTSEverythingRadioButton.Checked)
                 {
@@ -2780,14 +2748,7 @@ namespace BanterBrain_Buddy
                     await Task.Delay(500);
                 }
 
-                if (TwitchChannelSoundCheckBox.Checked)
-                {
-                    if (TwitchChannelSoundTextBox.Text.Length > 1)
-                    {
-                        _bBBlog.Info("Playing alert sound for channel point redemption message");
-                        await PlayWaveFile(TwitchChannelSoundTextBox.Text);
-                    }
-                }
+                await PlayEventAlertSoundAsync(TwitchChannelSoundCheckBox, TwitchChannelSoundTextBox, TwitchChannelSoundDelayTextBox, "channel point redemption message");
 
                 if (TwitchChannelPointTTSEverythingRadioButton.Checked)
                 {
@@ -2828,14 +2789,7 @@ namespace BanterBrain_Buddy
 
             await InvokeUI(async () =>
             {
-                if (TwitchSubscriptionSoundCheckBox.Checked)
-                {
-                    if (TwitchSubscriptionSoundTextBox.Text.Length > 1)
-                    {
-                        _bBBlog.Info("Playing alert sound for subscription message");
-                        await PlayWaveFile(TwitchSubscriptionSoundTextBox.Text);
-                    }
-                }
+                await PlayEventAlertSoundAsync(TwitchSubscriptionSoundCheckBox, TwitchSubscriptionSoundTextBox, TwitchSubscriptionSoundDelayTextBox, "subscription message");
                 //we always want to thank a gifted sub, so we dont need to check if the TTS is enabled
                 _bBBlog.Info("Lets say a short \"thank you\" for the gifted sub(s)");
                 if (ParseIntOrDefault(amount, 0) > 1)
@@ -2855,14 +2809,7 @@ namespace BanterBrain_Buddy
 
             await InvokeUI(async () =>
             {
-                if (TwitchSubscriptionSoundCheckBox.Checked)
-                {
-                    if (TwitchSubscriptionSoundTextBox.Text.Length > 1)
-                    {
-                        _bBBlog.Info("Playing alert sound for subscription message");
-                        await PlayWaveFile(TwitchSubscriptionSoundTextBox.Text);
-                    }
-                }
+                await PlayEventAlertSoundAsync(TwitchSubscriptionSoundCheckBox, TwitchSubscriptionSoundTextBox, TwitchSubscriptionSoundDelayTextBox, "subscription message");
 
 
                 if (TwitchSubscriptionTTSEverythingRadioButton.Checked)
@@ -2920,14 +2867,7 @@ namespace BanterBrain_Buddy
                 }
 
                 //do we need to play a sound?
-                if (TwitchSubscriptionSoundCheckBox.Checked)
-                {
-                    if (TwitchSubscriptionSoundTextBox.Text.Length > 1)
-                    {
-                        _bBBlog.Info("Playing alert sound for subscription message");
-                        await PlayWaveFile(TwitchSubscriptionSoundTextBox.Text);
-                    }
-                }
+                await PlayEventAlertSoundAsync(TwitchSubscriptionSoundCheckBox, TwitchSubscriptionSoundTextBox, TwitchSubscriptionSoundDelayTextBox, "subscription message");
 
                 //do we need to TTS everything?
                 if (TwitchSubscriptionTTSEverythingRadioButton.Checked)
@@ -3067,15 +3007,7 @@ namespace BanterBrain_Buddy
                         return;
                     }
 
-                    //do we need to play the sound?
-                    if (TwitchChatSoundCheckBox.Checked)
-                    {
-                        if (TwitchChatSoundTextBox.Text.Length > 1)
-                        {
-                            _bBBlog.Info("Playing alert sound for chat message");
-                            await PlayWaveFile(TwitchChatSoundTextBox.Text);
-                        }
-                    }
+                    await PlayEventAlertSoundAsync(TwitchChatSoundCheckBox, TwitchChatSoundTextBox, TwitchChatSoundDelayTextBox, "chat message");
                     //do we need to TTS everything?
                     if (TwitchChatTTSEverythingRadioButton.Checked)
                     {
@@ -3691,55 +3623,109 @@ namespace BanterBrain_Buddy
         }
 
         [SupportedOSPlatform("windows10.0.10240")]
+        private void LoadSoundSetting(CheckBox enabledCheckBox, ComboBox soundComboBox, TextBox delayTextBox, bool isEnabled, string soundFile, string delaySeconds)
+        {
+            enabledCheckBox.Checked = isEnabled;
+            soundComboBox.Enabled = isEnabled;
+            delayTextBox.Enabled = isEnabled;
+            soundComboBox.Items.Clear();
+            AddFilesToDropdown(soundComboBox);
+            soundComboBox.SelectedIndex = soundComboBox.FindStringExact(soundFile);
+            delayTextBox.Text = NormalizeSoundDelayText(delaySeconds);
+        }
+
+        private static string NormalizeSoundDelayText(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                return "0";
+            }
+            return ParseIntOrDefault(value, 0).ToString();
+        }
+
+        [SupportedOSPlatform("windows10.0.10240")]
+        private static async Task PlayEventAlertSoundAsync(CheckBox enabledCheckBox, ComboBox soundComboBox, TextBox delayTextBox, string eventLabel)
+        {
+            if (!enabledCheckBox.Checked || string.IsNullOrWhiteSpace(soundComboBox.Text) || soundComboBox.Text.Length <= 1)
+            {
+                return;
+            }
+
+            int delaySeconds = string.IsNullOrWhiteSpace(delayTextBox.Text)
+                ? 0
+                : ParseIntOrDefault(delayTextBox.Text, 0);
+            if (delaySeconds > 0)
+            {
+                _bBBlog.Info($"Waiting {delaySeconds}s before playing alert sound for {eventLabel}");
+                await Task.Delay(delaySeconds * 1000);
+            }
+
+            _bBBlog.Info($"Playing alert sound for {eventLabel}");
+            await PlayWaveFile(soundComboBox.Text);
+        }
+
+        [SupportedOSPlatform("windows10.0.10240")]
+        private void TwitchSoundDelayTextBox_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
+            {
+                e.Handled = true;
+            }
+        }
+
+        [SupportedOSPlatform("windows10.0.10240")]
+        private void TwitchSoundDelayTextBox_Validating(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            if (sender is not TextBox tb)
+            {
+                return;
+            }
+
+            string normalized = NormalizeSoundDelayText(tb.Text);
+            tb.Text = normalized;
+
+            if (ReferenceEquals(tb, TwitchChatSoundDelayTextBox))
+                UserSettingsManager.Settings.TwitchChatSoundDelay = normalized;
+            else if (ReferenceEquals(tb, TwitchChannelSoundDelayTextBox))
+                UserSettingsManager.Settings.TwitchChannelSoundDelay = normalized;
+            else if (ReferenceEquals(tb, TwitchCheeringSoundDelayTextBox))
+                UserSettingsManager.Settings.TwitchCheeringSoundDelay = normalized;
+            else if (ReferenceEquals(tb, TwitchSubscriptionSoundDelayTextBox))
+                UserSettingsManager.Settings.TwitchSubscriptionSoundDelay = normalized;
+
+            UserSettingsManager.SaveSettings();
+        }
+
+        [SupportedOSPlatform("windows10.0.10240")]
         private void TwitchChatSoundCheckBox_CheckedChanged(object sender, EventArgs e)
         {
-            if (TwitchChatSoundCheckBox.Checked)
-            {
-                TwitchChatSoundTextBox.Enabled = true;
-            }
-            else
-            {
-                TwitchChatSoundTextBox.Enabled = false;
-            }
+            bool enabled = TwitchChatSoundCheckBox.Checked;
+            TwitchChatSoundTextBox.Enabled = enabled;
+            TwitchChatSoundDelayTextBox.Enabled = enabled;
         }
 
         [SupportedOSPlatform("windows10.0.10240")]
         private void TwitchChannelSoundCheckBox_CheckedChanged(object sender, EventArgs e)
         {
-            if (TwitchChannelSoundCheckBox.Checked)
-            {
-                TwitchChannelSoundTextBox.Enabled = true;
-            }
-            else
-            {
-                TwitchChannelSoundTextBox.Enabled = false;
-            }
+            bool enabled = TwitchChannelSoundCheckBox.Checked;
+            TwitchChannelSoundTextBox.Enabled = enabled;
+            TwitchChannelSoundDelayTextBox.Enabled = enabled;
         }
 
         [SupportedOSPlatform("windows10.0.10240")]
         private void TwitchCheeringSoundCheckBox_CheckedChanged(object sender, EventArgs e)
         {
-            if (TwitchCheeringSoundCheckBox.Checked)
-            {
-                TwitchCheeringSoundTextBox.Enabled = true;
-            }
-            else
-            {
-                TwitchCheeringSoundTextBox.Enabled = false;
-            }
+            bool enabled = TwitchCheeringSoundCheckBox.Checked;
+            TwitchCheeringSoundTextBox.Enabled = enabled;
+            TwitchCheeringSoundDelayTextBox.Enabled = enabled;
         }
 
         [SupportedOSPlatform("windows10.0.10240")]
         private void TwitchSubscriptionSoundCheckBox_CheckedChanged(object sender, EventArgs e)
         {
-            if (TwitchSubscriptionSoundCheckBox.Checked)
-            {
-                TwitchSubscriptionSoundTextBox.Enabled = true;
-            }
-            else
-            {
-                TwitchSubscriptionSoundTextBox.Enabled = false;
-            }
+            bool enabled = TwitchSubscriptionSoundCheckBox.Checked;
+            TwitchSubscriptionSoundTextBox.Enabled = enabled;
+            TwitchSubscriptionSoundDelayTextBox.Enabled = enabled;
         }
 
         private void TwitchChatSoundSelectButton_Click(object sender, EventArgs e)
@@ -3773,7 +3759,10 @@ namespace BanterBrain_Buddy
         [SupportedOSPlatform("windows10.0.10240")]
         private void UpdateTwitchResponseChatControlsState()
         {
-            bool chatEnabled = TwitchResponseToChatCheckBox.Checked && TwitchResponseSettings.Enabled;
+            // Parent GroupBox (TwitchResponseSettings) disables children via WinForms Enabled
+            // inheritance, so avoid checking TwitchResponseSettings.Enabled here—during Startup
+            // and Settings close BBBTabs.Enabled is false, which made it read false and stay stuck.
+            bool chatEnabled = TwitchResponseToChatCheckBox.Checked;
             TwitchResponseSendImmediatelyCheckBox.Enabled = chatEnabled;
             bool immediate = TwitchResponseSendImmediatelyCheckBox.Checked;
             TwitchResponseToChatDelayTextBox.Enabled = chatEnabled && !immediate;
@@ -3967,7 +3956,7 @@ namespace BanterBrain_Buddy
         private void DownloadToolStripMenuItem_Click(object sender, EventArgs e)
         {
             //spawn browser for github link
-            var t = new Thread(() => Process.Start(new ProcessStartInfo("https://github.com/WhiskerWeirdo/BanterBrain-Buddy/releases/latest") { UseShellExecute = true }));
+            var t = new Thread(() => Process.Start(new ProcessStartInfo("https://github.com/DavidGM91/BanterBrain-Buddy/releases/latest") { UseShellExecute = true }));
             t.Start();
             Thread.Sleep(100);
         }

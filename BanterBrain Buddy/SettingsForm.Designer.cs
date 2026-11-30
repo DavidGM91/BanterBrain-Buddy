@@ -645,7 +645,7 @@ namespace BanterBrain_Buddy
             TwitchKeyInfoLabel.Size = new System.Drawing.Size(222, 150);
             TwitchKeyInfoLabel.TabIndex = 48;
             TwitchKeyInfoLabel.LinkClicked += TwitchKeyInfoLabel_LinkClicked;
-            TwitchKeyInfoLabel.Text = "How to get the Client ID:\r\n1. Sign in at https://dev.twitch.tv/console/apps and click 'Register Your Application'.\r\n2. Enter a Name, set the OAuth Redirect URL to http://localhost:8080 (it must match the Webserver Config value exactly), pick a Category, then Submit.\r\n3. Copy the app's Client ID into the box above and click 'Save Client ID'.";
+            TwitchKeyInfoLabel.Text = "How to get the Client ID:\r\n1. Sign in at https://dev.twitch.tv/console/apps and click 'Register Your Application'.\r\n2. Enter a Name, set the OAuth Redirect URL to http://localhost:8080 (must match Webserver Config exactly; do NOT add /redirect), pick a Category, then Submit.\r\n3. Copy the app's Client ID into the box above and click 'Save Client ID'.";
             // 
             // TwitchAuthInfoLabel
             // 

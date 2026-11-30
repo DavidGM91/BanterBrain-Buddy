@@ -661,6 +661,54 @@ namespace BanterBrain_Buddy.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public string TwitchChatSoundDelay {
+            get {
+                return ((string)(this["TwitchChatSoundDelay"]));
+            }
+            set {
+                this["TwitchChatSoundDelay"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public string TwitchChannelSoundDelay {
+            get {
+                return ((string)(this["TwitchChannelSoundDelay"]));
+            }
+            set {
+                this["TwitchChannelSoundDelay"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public string TwitchCheeringSoundDelay {
+            get {
+                return ((string)(this["TwitchCheeringSoundDelay"]));
+            }
+            set {
+                this["TwitchCheeringSoundDelay"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public string TwitchSubscriptionSoundDelay {
+            get {
+                return ((string)(this["TwitchSubscriptionSoundDelay"]));
+            }
+            set {
+                this["TwitchSubscriptionSoundDelay"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("1")]
         public string TwitchResponseToChatDelayTextBox {
             get {

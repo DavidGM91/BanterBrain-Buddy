@@ -1602,8 +1602,11 @@ namespace BanterBrain_Buddy
 
                 if (!twitchAPIResult)
                 {
-                    _bBBlog.Error("Issue with getting auth token. Check logs for more information.");
-                    MessageBox.Show($"Issue with getting Auth token. Check logs for more information.", "Twitch Authorization Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    _bBBlog.Error("Issue with getting auth token: " + (twitchAPI.TwitchAuthLastError ?? "Check logs for more information."));
+                    string errorMsg = !string.IsNullOrWhiteSpace(twitchAPI.TwitchAuthLastError)
+                        ? $"Twitch authorization failed: {twitchAPI.TwitchAuthLastError}\r\n\r\nPlease check your web browser for detailed instructions on updating your OAuth Redirect URL in the Twitch Developer Console."
+                        : "Issue with getting Auth token. Check logs for more information.";
+                    MessageBox.Show(errorMsg, "Twitch Authorization Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 else
                 {
@@ -3669,8 +3672,11 @@ namespace BanterBrain_Buddy
 
                 if (!twitchAPIResult)
                 {
-                    _bBBlog.Error("Issue with getting auth token. Check logs for more information.");
-                    MessageBox.Show($"Issue with getting Auth token. Check logs for more information.", "Twitch Authorization Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    _bBBlog.Error("Issue with getting auth token: " + (twitchAPI.TwitchAuthLastError ?? "Check logs for more information."));
+                    string errorMsg = !string.IsNullOrWhiteSpace(twitchAPI.TwitchAuthLastError)
+                        ? $"Twitch authorization failed: {twitchAPI.TwitchAuthLastError}\r\n\r\nPlease check your web browser for detailed instructions on updating your OAuth Redirect URL in the Twitch Developer Console."
+                        : "Issue with getting Auth token. Check logs for more information.";
+                    MessageBox.Show(errorMsg, "Twitch Authorization Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 else
                 {
